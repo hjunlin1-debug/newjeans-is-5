@@ -202,7 +202,41 @@ export async function create(){
   const ids=batchInputs().filter(input=>input.checked).map(input=>input.value);
   deleteSelection(ids,'从素材库删除所选的 '+ids.length+' 项素材？');
  };
- const demo=await fetch('assets/demo.json').then(r=>r.json());let saved,custom=[];
+ const response = await fetch('assets/newjeans-assets.json');
+if (!response.ok) throw Error('默认素材加载失败');
+
+const rawAssets = await response.json();
+
+async function decodeAsset(value) {
+  if (value && value.__file === true) {
+    const blob = await fetch(value.data).then(r => r.blob());
+    return new File([blob], value.name, {
+      type: value.type,
+      lastModified: value.lastModified
+    });
+  }
+
+  if (Array.isArray(value)) {
+    return Promise.all(value.map(decodeAsset));
+  }
+
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      await Promise.all(
+        Object.entries(value).map(async ([k, v]) =>
+          [k, await decodeAsset(v)]
+        )
+      )
+    );
+  }
+
+  return value;
+}
+
+const demo = (await decodeAsset(rawAssets))
+  .map(a => ({...a, custom: false}));
+
+let saved, custom = [];
  try{[custom,saved]=await Promise.all([store('assets','getAll'),store('draft','get','current')])}catch{storing=false}
  const rows=new Map(demo.map((a,i)=>[a.id,{...a}]));
  for(const row of custom)rows.set(row.id,{...rows.get(row.id),...row});

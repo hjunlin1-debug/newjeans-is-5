@@ -1,0 +1,16 @@
+内置摄影素材与透明花头
+
+Cosmos bipinnatus flowers in various shades of pink
+摄影：Jiafei Slay Queen，2022-12-31
+https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_flowers_in_various_shades_of_pink.jpg
+许可：CC0 1.0。展示照片经过裁切和缩放，三朵花头从同一照片提取、添加透明通道。
+
+20180314Bellis perennis2
+摄影：AnRo0002，2018-03-14
+https://commons.wikimedia.org/wiki/File:20180314Bellis_perennis2.jpg
+许可：CC0 1.0。展示照片经过裁切和缩放，花头从同一照片提取、添加透明通道。
+
+CC0 1.0：https://creativecommons.org/publicdomain/zero/1.0/
+
+当前默认相册使用 renee-du/bouquet 的 photos 与 cuts，版本 dbc509ae30deebf3ba15bef3203b2fbb993a62e0，根据用户确认的授权使用。此前的 CC0 样本用于兼容旧作品。
+https://github.com/renee-du/bouquet
